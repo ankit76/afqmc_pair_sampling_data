@@ -1,16 +1,11 @@
 """Calibrate the CISD guide-energy sampler for benzene/cc-pVQZ."""
 
-from pathlib import Path
-
 import numpy as np
 from pyscf import cc, gto, scf
 from trot import AFQMC
 
-
-HERE = Path(__file__).resolve().parent
 CC_ANGSTROM = 1.39
 CH_ANGSTROM = 1.09
-
 
 atoms = []
 for angle in np.deg2rad(np.arange(6) * 60.0):
@@ -25,4 +20,4 @@ af = AFQMC(
     trial, estimator="guide", compression=0.01,
     n_walkers=200, n_eql_blocks=50, n_blocks=500, seed=42,
 )
-af.kernel(sample_dir=HERE / "samples")
+af.kernel()

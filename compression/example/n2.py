@@ -1,16 +1,11 @@
 """N2 compression sweep, one bond length and one tolerance."""
 
-from pathlib import Path
-
 import numpy as np
 from pyscf import cc, gto, scf
 from trot import AFQMC
 from trot.stat_utils import gamma_analysis_ratio, reject_outliers
 
-
-HERE = Path(__file__).resolve().parent
 BOND_BOHR = 2.118
-
 
 mol = gto.M(
     atom=[("N", (0, 0, -BOND_BOHR / 2)), ("N", (0, 0, BOND_BOHR / 2))],
@@ -27,7 +22,7 @@ af = AFQMC(
     trial, compression=0.01, measure_guide_energy=True,
     n_walkers=200, n_eql_blocks=50, n_blocks=1000, seed=32001,
 )
-energy, se = af.kernel(sample_dir=HERE / "samples")
+energy, se = af.kernel()
 print(f"AFQMC/PTCCSD = {energy:.10f} +/- {se:.10f} Ha")
 
 # The paper applies the standalone CISD block filter to the guide series.

@@ -24,7 +24,7 @@ cd size_extensivity/example
 python -u h2.py | tee run.log
 ```
 
-The input prints the PySCF output and running AFQMC estimates, and saves production samples under `samples/`. The C₆₀ example has separate CPU preparation and GPU measurement steps. See the [Trotter installation instructions](https://github.com/ankit76/trot/tree/d6a48d79c06ec7845636887d733ef5a0e26d656a#readme) for CPU and GPU environments.
+The input prints the PySCF output and running AFQMC estimates. To save raw blocks for later analysis, pass `sample_dir="samples"` to `af.kernel()`. The C₆₀ example has separate CPU preparation and GPU measurement steps. See the [Trotter installation instructions](https://github.com/ankit76/trot/tree/d6a48d79c06ec7845636887d733ef5a0e26d656a#readme) for CPU and GPU environments.
 
 The bundled output files contain excerpts or result records from the original PySCF and AFQMC calculations. The rewritten inputs express the same scientific cases with the current API. Sampler tuning and numerical details can change with the code revision and hardware. Use the archived data for the paper’s points, statistical errors and timings.
 

@@ -1,16 +1,11 @@
 """Two separated hydrogen molecules in STO-6G."""
 
-from pathlib import Path
-
 from pyscf import cc, gto, scf
 from trot import AFQMC
 
-
-HERE = Path(__file__).resolve().parent
 N_MOLECULES = 2
 BOND_BOHR = 2.0
 SPACING_BOHR = 100.0
-
 
 atoms = []
 for i in range(N_MOLECULES):
@@ -26,4 +21,4 @@ af = AFQMC(
     trial, measure_guide_energy=True,
     n_walkers=300, n_eql_blocks=50, n_blocks=500, seed=260511259,
 )
-af.kernel(sample_dir=HERE / "samples")
+af.kernel()

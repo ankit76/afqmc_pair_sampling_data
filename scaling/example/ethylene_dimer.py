@@ -1,16 +1,11 @@
 """Compressed PT-CCSD with a CISD guide for the ethylene dimer."""
 
-from pathlib import Path
 from time import perf_counter
 
 from pyscf import cc, gto, scf
 from trot import AFQMC
 
-
-HERE = Path(__file__).resolve().parent
-
-
-mol = gto.M(atom=str(HERE / "ethylene_dimer.xyz"), unit="Angstrom", basis="cc-pvdz", verbose=5)
+mol = gto.M(atom="ethylene_dimer.xyz", unit="Angstrom", basis="cc-pvdz", verbose=5)
 mf = scf.RHF(mol).run(level_shift=0.2)
 for _ in range(2):
     orbitals = mf.stability()[0]
@@ -36,5 +31,5 @@ af = AFQMC(
 )
 af.stage()  # Exclude trial and Hamiltonian preparation from the elapsed time.
 start = perf_counter()
-af.kernel(sample_dir=HERE / "samples")
+af.kernel()
 print(f"AFQMC elapsed after staging = {perf_counter() - start:.3f} s")
