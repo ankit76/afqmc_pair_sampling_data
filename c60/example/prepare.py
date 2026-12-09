@@ -14,8 +14,7 @@ mf = scf.RHF(mol).run(conv_tol=1e-10, max_cycle=200)
 mp2 = mp.MP2(mf, frozen=CORE).run(max_memory=160_000)
 frozen, orbitals = mp2.make_fno(thresh=FNO_OCCUPATION, pct_occ=None)
 del mp2
-trial = cc.CCSD(mf, frozen=frozen, mo_coeff=orbitals)
-trial.run(max_memory=600_000, conv_tol=1e-7, conv_tol_normt=1e-5, max_cycle=80, diis_space=6)
+trial = cc.CCSD(mf, frozen=frozen, mo_coeff=orbitals).run(max_memory=600_000)
 
 # Freeze the 60 carbon 1s orbitals in the Hamiltonian. All other orbitals
 # remain available to the walkers, including the virtuals omitted from CCSD.

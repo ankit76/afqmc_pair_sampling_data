@@ -13,8 +13,6 @@ for _ in range(2):
 
 trial = cc.CCSD(mf, frozen=4)
 trial.direct = True
-trial.conv_tol = 1e-7
-trial.conv_tol_normt = 1e-6
 eris = trial.ao2mo()
 trial.kernel(eris=eris)
 
