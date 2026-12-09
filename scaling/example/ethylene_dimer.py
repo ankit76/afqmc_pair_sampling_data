@@ -8,7 +8,6 @@ from trot import AFQMC
 
 
 HERE = Path(__file__).resolve().parent
-EPSILON = 0.01
 
 
 mol = gto.M(atom=str(HERE / "ethylene_dimer.xyz"), unit="Angstrom", basis="cc-pvdz", verbose=5)
@@ -32,22 +31,11 @@ print(f"RCCSD(T) total energy = {trial.e_tot + triples:.10f} Ha")
 del eris
 
 # The PT energy supplies the population-control shift in this timing run.
-
 af = AFQMC(
-    trial,
-    estimator="ptccsd",
-    compression=EPSILON,
-    pair_sampling=True,
-    n_walkers=200,
-    n_eql_blocks=50,
-    n_blocks=1000,
-    dt=0.005,
-    seed=864202,
+    trial, compression=0.01,
+    n_walkers=200, n_eql_blocks=50, n_blocks=1000, seed=864202,
 )
-af.walker_kind = "restricted"
-af.n_prop_steps = 50
 af.stage()  # Exclude trial and Hamiltonian preparation from the elapsed time.
 start = perf_counter()
-energy, se = af.kernel(sample_dir=HERE / "samples")
-print(f"AFQMC/PTCCSD = {energy:.10f} +/- {se:.10f} Ha")
+af.kernel(sample_dir=HERE / "samples")
 print(f"AFQMC elapsed after staging = {perf_counter() - start:.3f} s")

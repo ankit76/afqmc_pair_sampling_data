@@ -28,22 +28,11 @@ trial = cc.UCCSD(mf, frozen=2)
 trial.t1 = tuple(np.zeros((nocc, nmo - nocc)) for nocc, nmo in zip(trial.nocc, trial.nmo))
 trial.t2 = perturbation.t2
 
-# Pair sampling with epsilon zero retains the full rank.
-
+# Sample the full-rank MP2 amplitudes.
 af = AFQMC(
-    trial,
-    estimator="ptccsd",
-    compression=0.0,
-    pair_sampling=True,
-    measure_guide_energy=True,
-    n_walkers=200,
-    n_eql_blocks=50,
-    n_blocks=4000,
-    dt=0.005,
-    seed=4106001,
+    trial, pair_sampling=True, measure_guide_energy=True,
+    n_walkers=200, n_eql_blocks=50, n_blocks=4000, seed=4106001,
 )
-af.walker_kind = "restricted"
-af.n_prop_steps = 50
 energy, se = af.kernel(sample_dir=HERE / "samples")
 print(f"AFQMC/PTCCSD = {energy:.10f} +/- {se:.10f} Ha")
 

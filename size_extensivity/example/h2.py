@@ -23,22 +23,8 @@ trial = cc.CCSD(mf).run()
 print(f"CCSD reference = {trial.e_tot:.10f} Ha")
 
 # Measure the CISD guide and the connected PT estimator on the same walkers.
-
 af = AFQMC(
-    trial,
-    estimator="ptccsd",
-    compression=0.0,
-    pair_sampling=False,
-    measure_guide_energy=True,
-    n_walkers=300,
-    n_eql_blocks=50,
-    n_blocks=500,
-    dt=0.005,
-    seed=260511259,
+    trial, measure_guide_energy=True,
+    n_walkers=300, n_eql_blocks=50, n_blocks=500, seed=260511259,
 )
-af.walker_kind = "restricted"
-af.n_prop_steps = 50
-energy, se = af.kernel(sample_dir=HERE / "samples")
-print(f"AFQMC/PTCCSD = {energy:.10f} +/- {se:.10f} Ha")
-result = af.qmc_result
-print(f"AFQMC/CISD   = {result.guide_mean_energy:.10f} +/- {result.guide_stderr_energy:.10f} Ha")
+af.kernel(sample_dir=HERE / "samples")

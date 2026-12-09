@@ -10,7 +10,6 @@ from trot.stat_utils import gamma_analysis_ratio, reject_outliers
 
 HERE = Path(__file__).resolve().parent
 BOND_BOHR = 2.118
-EPSILON = 0.01
 
 
 mol = gto.M(
@@ -25,19 +24,9 @@ for _ in range(2):
 trial = cc.UCCSD(mf, frozen=2).run()
 
 af = AFQMC(
-    trial,
-    estimator="ptccsd",
-    compression=EPSILON,
-    pair_sampling=True,
-    measure_guide_energy=True,
-    n_walkers=200,
-    n_eql_blocks=50,
-    n_blocks=1000,
-    dt=0.005,
-    seed=32001,
+    trial, compression=0.01, measure_guide_energy=True,
+    n_walkers=200, n_eql_blocks=50, n_blocks=1000, seed=32001,
 )
-af.walker_kind = "restricted"
-af.n_prop_steps = 50
 energy, se = af.kernel(sample_dir=HERE / "samples")
 print(f"AFQMC/PTCCSD = {energy:.10f} +/- {se:.10f} Ha")
 

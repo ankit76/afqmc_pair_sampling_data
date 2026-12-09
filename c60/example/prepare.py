@@ -8,7 +8,6 @@ HERE = Path(__file__).resolve().parent
 GEOMETRY = HERE.parent / "geometries" / "isomer_0002.xyz"
 CORE = 60
 FNO_OCCUPATION = 0.01
-EPSILON = 0.1
 
 mol = gto.M(atom=str(GEOMETRY), unit="Angstrom", basis="cc-pvdz", verbose=5, max_memory=32_000)
 mf = scf.RHF(mol).run(conv_tol=1e-10, max_cycle=200)
@@ -22,5 +21,5 @@ trial.run(max_memory=600_000, conv_tol=1e-7, conv_tol_normt=1e-5, max_cycle=80, 
 
 # Freeze the 60 carbon 1s orbitals in the Hamiltonian. All other orbitals
 # remain available to the walkers, including the virtuals omitted from CCSD.
-stage(trial, norb_frozen_core=CORE, compression=EPSILON, pair_sampling=True,
+stage(trial, norb_frozen_core=CORE, compression=0.1,
       cache=HERE / "isomer2.h5", overwrite=True)
