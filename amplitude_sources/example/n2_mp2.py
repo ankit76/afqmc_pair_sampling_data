@@ -16,7 +16,7 @@ for _ in range(2):
     orbitals = mf.stability(external=True)[0]
     mf = mf.newton().run(orbitals, mf.mo_occ)
 
-# Trotter reads T1 and T2 from a PySCF CC object. Fill it with first-order
+# trot reads T1 and T2 from a PySCF CC object. Fill it with first-order
 # MP amplitudes: zero singles and the three UMP2 doubles spin blocks.
 perturbation = mp.UMP2(mf, frozen=2).run()
 trial = cc.UCCSD(mf, frozen=2)

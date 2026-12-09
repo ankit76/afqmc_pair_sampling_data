@@ -1,6 +1,6 @@
 # Data for *Scaling up auxiliary field quantum Monte Carlo based on coupled cluster trial wave functions*
 
-Numerical data and example calculations for the AFQMC pair-sampling paper. Each directory contains the data for a manuscript section and one representative calculation with archived output. The examples use the public Trotter API on `main`, checked at [d6a48d7](https://github.com/ankit76/trot/tree/d6a48d79c06ec7845636887d733ef5a0e26d656a).
+Numerical data and example calculations for the AFQMC pair-sampling paper. Each directory contains the data for a manuscript section and one representative calculation with archived output. The examples use the public `trot` API on `main`, checked at [d6a48d7](https://github.com/ankit76/trot/tree/d6a48d79c06ec7845636887d733ef5a0e26d656a).
 
 | Paper | Data | Example calculation |
 | --- | --- | --- |
@@ -17,14 +17,14 @@ Fig. 2 illustrates tensor contractions. Table 1 defines the paper’s notation.
 
 ## Running an example
 
-The Python inputs specify their geometries, frozen cores, trial amplitudes and sampling settings. The AFQMC inputs use restricted walkers. With PySCF and Trotter installed, run an input from its example directory. For instance, the following runs the full two-molecule size-extensivity example and saves its log.
+The Python inputs specify their geometries, frozen cores, trial amplitudes and sampling settings. The AFQMC inputs use restricted walkers. With PySCF and `trot` installed, run an input from its example directory. For instance, the following runs the full two-molecule size-extensivity example and saves its log.
 
 ```sh
 cd size_extensivity/example
 python -u h2.py | tee run.log
 ```
 
-The input prints the PySCF output and running AFQMC estimates. To save raw blocks for later analysis, pass `sample_dir="samples"` to `af.kernel()`. The C₆₀ example has separate CPU preparation and GPU measurement steps. See the [Trotter installation instructions](https://github.com/ankit76/trot/tree/d6a48d79c06ec7845636887d733ef5a0e26d656a#readme) for CPU and GPU environments.
+The input prints the PySCF output and running AFQMC estimates. To save raw blocks for later analysis, pass `sample_dir="samples"` to `af.kernel()`. The C₆₀ example has separate CPU preparation and GPU measurement steps. See the [trot installation instructions](https://github.com/ankit76/trot/tree/d6a48d79c06ec7845636887d733ef5a0e26d656a#readme) for CPU and GPU environments.
 
 The bundled output files contain excerpts or result records from the original PySCF and AFQMC calculations. The rewritten inputs express the same scientific cases with the current API. Sampler tuning and numerical details can change with the code revision and hardware. Use the archived data for the paper’s points, statistical errors and timings.
 
