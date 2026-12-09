@@ -1,0 +1,93 @@
+Mixed-estimator equilibration:
+
+        block     Guide_E_blk   Guide_W_blk   Estimator_E_blk  Estimator_W_blk       nodes      t[s]
+[eql    0/50]  -109.2639336611  2.000000e+02   -109.2639080044     2.000000e+02           0       0.0
+[eql   10/50]  -109.2727610456  1.998769e+02   -109.2769905152     1.806782e+02           0      13.9
+[eql   20/50]  -109.2760268484  1.997425e+02   -109.2753195424     1.781050e+02           0      20.6
+[eql   30/50]  -109.2772922695  1.998174e+02   -109.2771609197     1.781260e+02           0      20.9
+[eql   40/50]  -109.2724976495  1.996913e+02   -109.2747861384     1.795642e+02           0      21.2
+[eql   50/50]  -109.2808843694  1.997921e+02   -109.2796819924     1.780120e+02           0      21.5
+
+Retuning guide block-energy sampling after equilibration:
+[sampling] streaming UCISD-K-mode population statistics: population=1/5, walker_chunks=10, chol_batch_size=16.
+[sampling] population 1 exact energy=-109.2750031603 Ha, statistics_seconds=2.3.
+[sampling] advancing 2 calibration blocks before population 2/5.
+[sampling] streaming UCISD-K-mode population statistics: population=2/5, walker_chunks=10, chol_batch_size=16.
+[sampling] population 2 exact energy=-109.2706486232 Ha, statistics_seconds=0.3.
+[sampling] advancing 2 calibration blocks before population 3/5.
+[sampling] streaming UCISD-K-mode population statistics: population=3/5, walker_chunks=10, chol_batch_size=16.
+[sampling] population 3 exact energy=-109.2724128823 Ha, statistics_seconds=0.3.
+[sampling] advancing 2 calibration blocks before population 4/5.
+[sampling] streaming UCISD-K-mode population statistics: population=4/5, walker_chunks=10, chol_batch_size=16.
+[sampling] population 4 exact energy=-109.2791573474 Ha, statistics_seconds=0.3.
+[sampling] advancing 2 calibration blocks before population 5/5.
+[sampling] streaming UCISD-K-mode population statistics: population=5/5, walker_chunks=10, chol_batch_size=16.
+[sampling] population 5 exact energy=-109.2715895175 Ha, statistics_seconds=0.4.
+[sampling] UCISD-K-mode population-moment tuning sweep complete: populations=5, seconds=3.6, final_exact_snapshot_energy=-109.2715895175 Ha, independent_population_std=3.077e-03 Ha, late_equilibration_block_std=5.814e-03 Ha.
+[sampling] selected population-RMS estimator: chol_head_size=29/170 (17.059%), pair_sample_size=1024, tail_std=1.875e-03 Ha, in_sample_tail_std=1.865e-03 Ha, cv_folds=5, cv_quantile=1.000, guarded_tail_std=1.875e-03 Ha, target=2.035e-03 Ha, target_source=0.350 x late equilibration block standard deviation, uniform_mix=1.000%, head_guard=True, walker_guide=head_rms, walker_weight_mix=10.000%, work_proxy=6824 pairs.
+[chunks] selecting n_chunks automatically for mixed estimation: allocator_limit=73210.0 MiB, budget=62228.5 MiB, probe_blocks=100, walkers_per_data_shard=200.
+[chunks] n_chunks=1: compiler estimate 77.5 MiB (compiled in 8.9 s).
+[chunks] selected n_chunks=1.
+
+Post-tuning settling: 5 blocks
+[settle    1/5]  Guide_E=-109.2787293023  Estimator_E=-109.2781970436  dt=7.789 s/block
+[settle    2/5]  Guide_E=-109.2728851350  Estimator_E=-109.2687298842  dt=0.035 s/block
+[settle    3/5]  Guide_E=-109.2809572208  Estimator_E=-109.2830990108  dt=0.034 s/block
+[settle    4/5]  Guide_E=-109.2768340546  Estimator_E=-109.2838420253  dt=0.034 s/block
+[settle    5/5]  Guide_E=-109.2731201405  Estimator_E=-109.2772685648  dt=0.033 s/block
+
+Retuning projected-estimator component sampling after equilibration:
+[PT-UCCSD sampling] streaming real projected population statistics: population=1/5, chol_batch_size=16.
+[PT-UCCSD sampling] population 1: exact projected energy=-109.2732349912 Ha, phase_coherence=9.984e-01, statistics_seconds=1.3.
+[PT-UCCSD sampling] advancing 2 calibration blocks before population 2/5.
+[PT-UCCSD sampling] streaming real projected population statistics: population=2/5, chol_batch_size=16.
+[PT-UCCSD sampling] population 2: exact projected energy=-109.2728461530 Ha, phase_coherence=9.989e-01, statistics_seconds=0.7.
+[PT-UCCSD sampling] advancing 2 calibration blocks before population 3/5.
+[PT-UCCSD sampling] streaming real projected population statistics: population=3/5, chol_batch_size=16.
+[PT-UCCSD sampling] population 3: exact projected energy=-109.2849495119 Ha, phase_coherence=9.979e-01, statistics_seconds=0.4.
+[PT-UCCSD sampling] advancing 2 calibration blocks before population 4/5.
+[PT-UCCSD sampling] streaming real projected population statistics: population=4/5, chol_batch_size=16.
+[PT-UCCSD sampling] population 4: exact projected energy=-109.2734255555 Ha, phase_coherence=9.990e-01, statistics_seconds=0.5.
+[PT-UCCSD sampling] advancing 2 calibration blocks before population 5/5.
+[PT-UCCSD sampling] streaming real projected population statistics: population=5/5, chol_batch_size=16.
+[PT-UCCSD sampling] population 5: exact projected energy=-109.2728834746 Ha, phase_coherence=9.988e-01, statistics_seconds=0.6.
+[PT-UCCSD sampling] selected real-projected estimator: chol_head_size=30/170 (17.647%), pair_sample_size=1024, tail_std=1.774e-03 Ha, target=1.857e-03 Ha, walker_guide=head_rms, phase_coherence=9.986e-01, work_proxy=7024 pairs.
+[chunks] selecting n_chunks automatically for mixed estimation: allocator_limit=73210.0 MiB, budget=62228.5 MiB, probe_blocks=100, walkers_per_data_shard=200.
+[chunks] n_chunks=1: compiler estimate 77.5 MiB (compiled in 8.1 s).
+[chunks] selected n_chunks=1.
+
+Post-estimator-tuning settling: 5 blocks
+[estimator settle    1/5]  Guide_E=-109.2732569750  Estimator_E=-109.2666383746  dt=7.528 s/block
+[estimator settle    2/5]  Guide_E=-109.2804971093  Estimator_E=-109.2780676560  dt=0.036 s/block
+[estimator settle    3/5]  Guide_E=-109.2839599147  Estimator_E=-109.2835448343  dt=0.036 s/block
+[estimator settle    4/5]  Guide_E=-109.2885717987  Estimator_E=-109.2824650735  dt=0.036 s/block
+[estimator settle    5/5]  Guide_E=-109.2777022803  Estimator_E=-109.2784751396  dt=0.035 s/block
+
+Mixed-estimator sampling:
+
+        block     Guide_E_avg  Guide_E_err       Guide_W   Estimator_E_avg  Estimator_E_err       nodes    dt[s/bl]      t[s]
+[blk  100/1000]  -109.2782888641    9.578e-04  1.997130e+02   -109.2780845694        8.535e-04           0       0.051      89.1  tail_rms=1.840 mHa
+[blk  200/1000]  -109.2787064866    9.190e-04  1.997174e+02   -109.2783319184        6.339e-04           0       0.042      93.2  tail_rms=1.902 mHa
+[blk  300/1000]  -109.2781664363    7.799e-04  1.997348e+02   -109.2778576701        5.664e-04           0       0.045      97.7  tail_rms=1.887 mHa
+[blk  400/1000]  -109.2779821811    6.334e-04  1.997356e+02   -109.2778272825        4.899e-04           3       0.043     102.0  tail_rms=1.870 mHa
+[blk  500/1000]  -109.2779399548    5.374e-04  1.997028e+02   -109.2778370519        4.170e-04           5       0.046     106.6  tail_rms=1.877 mHa
+[blk  600/1000]  -109.2779835253    4.792e-04  1.997177e+02   -109.2778516262        3.993e-04           9       0.043     110.9  tail_rms=1.875 mHa
+[blk  700/1000]  -109.2777518290    4.264e-04  1.997374e+02   -109.2776972894        3.624e-04           9       0.046     115.5  tail_rms=1.870 mHa
+[blk  800/1000]  -109.2776317981    3.933e-04  1.997381e+02   -109.2775992505        3.297e-04           9       0.045     120.0  tail_rms=1.864 mHa
+[blk  900/1000]  -109.2776684796    3.662e-04  1.997161e+02   -109.2776912347        3.158e-04           9       0.044     124.4  tail_rms=1.858 mHa
+[blk 1000/1000]  -109.2777051170    3.350e-04  1.997493e+02   -109.2777553094        2.934e-04           9       0.038     128.2  tail_rms=1.868 mHa
+  rejected 0/1000 projected-estimator blocks with zeta=20 median-deviation cleanup.
+
+Projected-estimator statistical analysis:
+  mean                    = -109.277755309449
+  Gamma SE [primary]       = 2.933630e-04
+  Gamma reliable          = yes
+  Gamma window W          = 7
+  tau_int                 = 1.130100207998913
+  effective samples       = 442.43864080456916
+  Blocking SE [diagnostic] = 3.195867e-04
+  Blocking B              = 50
+  Blocking selection      = near_maximum_fallback (plateau_found=False)
+  Reported method         = gamma (reliable=yes)
+  completed 1000 blocks in 44.3 s; guide E=-109.2777051170 +/- 3.350e-04; estimator E=-109.2777553094 +/- 2.934e-04.
+[reported filtered] CISD=-109.2777051170 +/- 3.350e-04; PTCCSD=-109.2777553094 +/- 2.934e-04

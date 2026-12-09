@@ -1,0 +1,41 @@
+{
+  "basis": "sto-6g",
+  "bond_length_angstrom": 1.05835,
+  "ccsd_energy_ha": -2.192142566005896,
+  "elapsed_seconds": 36.256160457996884,
+  "estimator_component_means": {
+    "electronic_0": {
+      "imag": 3.269640324206257e-05,
+      "real": -3.2301727562323412
+    },
+    "h_t": {
+      "imag": 4.756051827042742e-05,
+      "real": -0.24746696204800916
+    },
+    "theta": {
+      "imag": -3.220102720596316e-05,
+      "real": 0.07594659275737305
+    }
+  },
+  "git_commit": "3d7ddfe6bb226c0fc16c71acf2626c6c636b395d",
+  "guide": "full-rank cisd_modes",
+  "guide_energy_ha": -2.1921540333681255,
+  "guide_error_per_h2_mha": -0.005733681114783451,
+  "guide_stderr_ha": 7.688448918378727e-05,
+  "mixed_precision": true,
+  "monomer_spacing_bohr": 100.0,
+  "n_blocks": 500,
+  "n_eql_blocks": 50,
+  "n_h2": 2,
+  "n_mode_chunks": 8,
+  "n_prop_steps": 50,
+  "n_walkers": 300,
+  "pt2_error_per_h2_mha": -0.08426763624647116,
+  "pt2_implementation": "modes",
+  "pt2_mean_energy_ha": -2.192311101278389,
+  "pt2_stderr_ha": 7.050258843141772e-05,
+  "pt2_stderr_per_h2_mha": 0.03525129421570886,
+  "seed": 260511259,
+  "status": "complete",
+  "time_step": 0.005
+}

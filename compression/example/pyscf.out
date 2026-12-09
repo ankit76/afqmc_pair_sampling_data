@@ -1,0 +1,6 @@
+converged SCF energy = -108.949377879014  <S^2> = 6.0218497e-13  2S+1 = 1
+converged SCF energy = -108.949377879017  <S^2> = 6.8389738e-14  2S+1 = 1
+converged SCF energy = -108.949377879017  <S^2> = 5.8619776e-14  2S+1 = 1
+frozen orbitals 2
+UCCSD converged
+E(UCCSD) = -109.2638708254775  E_corr = -0.3144929464605261

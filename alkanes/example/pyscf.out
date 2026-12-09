@@ -1,0 +1,69 @@
+converged SCF energy = -79.234015197974
+davidson 0 1  |r|= 3.97  e= [4.74467996]  max|de|= 4.74  lindep= 0.989
+Old state -> New state
+    0     ->     1
+davidson 1 2  |r|= 3.94  e= [3.73884057 4.75451927]  max|de|= 3.74  lindep= 0.892
+Old state -> New state
+    1     ->     0
+    0     ->     1
+    0     ->     2
+davidson 2 4  |r|=  1.2  e= [2.56626742 3.15605133 3.88872633]  max|de|= 3.16  lindep= 0.906
+Old state -> New state
+    0     ->     1
+    1     ->     2
+davidson 3 7  |r|= 0.83  e= [1.89275491 2.28620324 2.56246877]  max|de|= 1.89  lindep= 0.893
+davidson 4 10  |r|=  0.5  e= [1.76972587 2.01678261 2.3054222 ]  max|de|= -0.269  lindep= 0.889
+davidson 5 13  |r|= 0.485  e= [1.7425349  1.88824534 2.12550751]  max|de|= -0.18  lindep= 0.848
+davidson 6 16  |r|= 0.299  e= [1.73181474 1.77185373 2.00908   ]  max|de|= -0.116  lindep= 0.89
+davidson 7 19  |r|= 0.179  e= [1.72747357 1.74820937 1.96703217]  max|de|= -0.042  lindep= 0.85
+davidson 8 3  |r|= 0.179  e= [1.72747357 1.74820937 1.96703217]  max|de|= 4.22e-15  lindep= 0.997
+davidson 9 6  |r|= 0.131  e= [1.72624125 1.74332894 1.95846716]  max|de|= -0.00857  lindep= 0.738
+davidson 10 9  |r|= 0.456  e= [1.72554664 1.7352873  1.84501382]  max|de|= 1.85  lindep= 0.924
+davidson 11 12  |r|= 0.184  e= [1.72539939 1.72870526 1.78964185]  max|de|= -0.0554  lindep= 0.918
+root 0 converged  |r|= 0.0041  e= 1.725374589782331  max|de|= -2.48e-05
+davidson 12 15  |r|= 0.0756  e= [1.72537459 1.72616276 1.7796841 ]  max|de|= -0.00996  lindep= 0.943
+davidson 13 17  |r|= 0.0371  e= [1.72537184 1.7255489  1.7776132 ]  max|de|= -0.00207  lindep= 0.924
+davidson 14 19  |r|= 0.0204  e= [1.72537161 1.72539847 1.77705922]  max|de|= -0.000554  lindep= 0.936
+root 1 converged  |r|= 0.00969  e= 1.7253984654986414  max|de|= -1.78e-15
+davidson 15 3  |r|= 0.0204  e= [1.72537161 1.72539847 1.77705922]  max|de|= -1.78e-15  lindep= 0.998
+davidson 16 4  |r|= 0.0107  e= [1.72537145 1.72537894 1.77696555]  max|de|= -9.37e-05  lindep= 0.919
+root 2 converged  |r|= 0.00794  e= 1.7769283044932893  max|de|= -3.72e-05
+converged 17 5  |r|= 0.00794  e= [1.72537135 1.72537159 1.7769283 ]  max|de|= -3.72e-05
+rhf_internal: lowest eigs of H = [1.72537135 1.72537159 1.7769283 ]
+<class 'pyscf.scf.hf.RHF'> wavefunction is stable in the internal stability analysis
+
+******** <class 'pyscf.cc.ccsd.CCSD'> ********
+CC2 = 0
+CCSD nocc = 7, nmo = 56
+frozen orbitals 2
+max_cycle = 50
+direct = 0
+conv_tol = 1e-06
+conv_tol_normt = 1e-05
+diis_space = 6
+diis_start_cycle = 0
+diis_start_energy_diff = 1e+09
+max_memory 200000 MB (current use 171 MB)
+    CPU time for CCSD integral transformation      2.14 sec, wall time      0.05 sec
+Init t2, MP2 energy = -79.5361447357924  E_corr(MP2) -0.302129537818461
+    CPU time for init mp2      0.08 sec, wall time      0.00 sec
+Init E_corr(CCSD) = -0.302129537818465
+cycle = 1  E_corr(CCSD) = -0.329036790224105  dE = -0.0269072524  norm(t1,t2) = 0.0378549
+    CPU time for CCSD iter     32.51 sec, wall time      0.56 sec
+cycle = 2  E_corr(CCSD) = -0.3362310763133  dE = -0.00719428609  norm(t1,t2) = 0.0117852
+    CPU time for CCSD iter      5.02 sec, wall time      0.08 sec
+cycle = 3  E_corr(CCSD) = -0.339059461904277  dE = -0.00282838559  norm(t1,t2) = 0.00442718
+    CPU time for CCSD iter      4.71 sec, wall time      0.07 sec
+cycle = 4  E_corr(CCSD) = -0.339176689783827  dE = -0.00011722788  norm(t1,t2) = 0.000741748
+    CPU time for CCSD iter      4.74 sec, wall time      0.07 sec
+cycle = 5  E_corr(CCSD) = -0.339136525396403  dE = 4.01643874e-05  norm(t1,t2) = 0.000207161
+    CPU time for CCSD iter      4.74 sec, wall time      0.07 sec
+cycle = 6  E_corr(CCSD) = -0.339141470488799  dE = -4.9450924e-06  norm(t1,t2) = 4.69347e-05
+    CPU time for CCSD iter      4.74 sec, wall time      0.07 sec
+cycle = 7  E_corr(CCSD) = -0.339143032251314  dE = -1.56176251e-06  norm(t1,t2) = 1.11305e-05
+    CPU time for CCSD iter      4.78 sec, wall time      0.08 sec
+cycle = 8  E_corr(CCSD) = -0.339142932907331  dE = 9.93439829e-08  norm(t1,t2) = 2.36779e-06
+    CPU time for CCSD iter      4.83 sec, wall time      0.08 sec
+    CPU time for CCSD     66.07 sec, wall time      1.08 sec
+CCSD converged
+E(CCSD) = -79.57315813088131  E_corr = -0.3391429329073312

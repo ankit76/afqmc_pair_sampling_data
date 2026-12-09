@@ -1,0 +1,3 @@
+nocc = (np.int64(5), np.int64(5)), nmo = (26, 26)
+frozen orbitals 2
+E(UMP2) = -109.262762954882  E_corr = -0.313385075865049

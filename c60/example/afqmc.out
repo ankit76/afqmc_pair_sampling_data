@@ -1,0 +1,66 @@
+Mixed-estimator equilibration:
+
+        block     Shift_E_blk   Guide_W_blk   Estimator_E_blk  Estimator_W_blk       nodes      t[s]
+[eql    0/100]  -2276.3316903332  4.000000e+02  -2276.3303278489     4.000000e+02           0       0.0
+[eql   20/100]  -2279.7791840009  4.182966e+02  -2280.2500000139     1.404868e+02           0     149.1
+[eql   40/100]  -2280.0107441910  3.930217e+02  -2280.0145993576     1.179261e+02           1     295.5
+[eql   60/100]  -2279.9720557574  3.882276e+02  -2279.9731467396     1.169868e+02           5     439.6
+[eql   80/100]  -2279.9807021714  3.879678e+02  -2279.9811371816     1.170729e+02           7     583.8
+[eql  100/100]  -2279.9248918870  3.882807e+02  -2279.9260315406     1.165226e+02           8     727.9
+
+Retuning projected-estimator component sampling after equilibration:
+[PT sampling] streaming real projected population statistics: population=1/5, chol_batch_size=4.
+[PT sampling] population 1: exact projected energy=-2280.0476335277 Ha, phase_coherence=9.966e-01, statistics_seconds=515.9.
+[PT sampling] advancing 2 calibration blocks before population 2/5.
+[PT sampling] streaming real projected population statistics: population=2/5, chol_batch_size=4.
+[PT sampling] population 2: exact projected energy=-2280.0770084933 Ha, phase_coherence=9.982e-01, statistics_seconds=511.4.
+[PT sampling] advancing 2 calibration blocks before population 3/5.
+[PT sampling] streaming real projected population statistics: population=3/5, chol_batch_size=4.
+[PT sampling] population 3: exact projected energy=-2280.0435435492 Ha, phase_coherence=9.980e-01, statistics_seconds=512.8.
+[PT sampling] advancing 2 calibration blocks before population 4/5.
+[PT sampling] streaming real projected population statistics: population=4/5, chol_batch_size=4.
+[PT sampling] population 4: exact projected energy=-2280.0005512262 Ha, phase_coherence=9.977e-01, statistics_seconds=506.4.
+[PT sampling] advancing 2 calibration blocks before population 5/5.
+[PT sampling] streaming real projected population statistics: population=5/5, chol_batch_size=4.
+[PT sampling] population 5: exact projected energy=-2280.0384648801 Ha, phase_coherence=9.963e-01, statistics_seconds=514.1.
+[PT sampling] selected real-projected estimator: chol_head_size=629/5136 (12.247%), pair_sample_size=32768, tail_std=1.996e-02 Ha, target=2.000e-02 Ha, walker_guide=head_rms, phase_coherence=9.974e-01, work_proxy=284368 pairs.
+[sampling] local Cholesky sampling on 2 model shards and 2 data shards; balanced layout from PtccsdThoulessModeMeasCtx; local samplers=1.
+[chunks] selecting n_chunks automatically for mixed estimation: allocator_limit=85790.0 MiB, budget=72921.5 MiB, probe_blocks=1000, walkers_per_data_shard=200.
+[chunks] n_chunks=1: compiler estimate 34443.4 MiB (compiled in 3.5 s).
+[chunks] selected n_chunks=1.
+
+Post-estimator-tuning settling: 5 blocks
+[estimator settle    1/5]  Shift_E=-2279.9948675858  Estimator_E=-2279.9948675858  dt=10.315 s/block
+[estimator settle    2/5]  Shift_E=-2279.9616439019  Estimator_E=-2279.9616439019  dt=5.779 s/block
+[estimator settle    3/5]  Shift_E=-2279.8873978581  Estimator_E=-2279.8873978581  dt=5.780 s/block
+[estimator settle    4/5]  Shift_E=-2279.8081361413  Estimator_E=-2279.8081361413  dt=5.780 s/block
+[estimator settle    5/5]  Shift_E=-2279.9678411424  Estimator_E=-2279.9678411424  dt=5.784 s/block
+
+Mixed-estimator sampling:
+
+        block     Shift_E_avg  Shift_E_err       Guide_W   Estimator_E_avg  Estimator_E_err       nodes    dt[s/bl]      t[s]
+[blk 1000/10000]  -2279.9607857914    3.063e-03  3.877175e+02  -2279.9622297920        3.037e-03          91       5.790    9213.3  tail_rms=15.095 mHa
+[blk 2000/10000]  -2279.9633776446    2.149e-03  3.877222e+02  -2279.9648990604        2.165e-03         177       5.789   15002.8  tail_rms=15.361 mHa
+[blk 3000/10000]  -2279.9634245634    1.688e-03  3.876897e+02  -2279.9649380454        1.693e-03         280       5.791   20794.0  tail_rms=15.330 mHa
+[blk 4000/10000]  -2279.9635462942    1.481e-03  3.878111e+02  -2279.9650968122        1.484e-03         402       5.791   26585.5  tail_rms=15.294 mHa
+[blk 5000/10000]  -2279.9636228940    1.329e-03  3.877102e+02  -2279.9651555392        1.332e-03         481       5.789   32374.3  tail_rms=15.348 mHa
+[blk 6000/10000]  -2279.9633749586    1.208e-03  3.876498e+02  -2279.9648721049        1.213e-03         573       5.789   38162.8  tail_rms=15.381 mHa
+[blk 7000/10000]  -2279.9619081513    1.141e-03  3.877973e+02  -2279.9634116979        1.144e-03         658       5.791   43953.5  tail_rms=15.402 mHa
+[blk 8000/10000]  -2279.9614546241    1.109e-03  3.878010e+02  -2279.9629754183        1.111e-03         738       5.789   49743.0  tail_rms=15.387 mHa
+[blk 9000/10000]  -2279.9611916133    1.017e-03  3.877727e+02  -2279.9627118805        1.019e-03         829       5.791   55533.5  tail_rms=15.417 mHa
+[blk 10000/10000]  -2279.9611502855    9.531e-04  3.877617e+02  -2279.9626659260        9.559e-04         912       5.784   61318.0  tail_rms=15.422 mHa
+  rejected 0/10000 projected-estimator blocks with zeta=20 median-deviation cleanup.
+
+Projected-estimator statistical analysis:
+  mean                    = -2279.962665925990
+  Gamma SE [primary]       = 9.558994e-04
+  Gamma reliable          = yes
+  Gamma window W          = 10
+  tau_int                 = 1.336569050392587
+  effective samples       = 3740.9215771765494
+  Blocking SE [diagnostic] = 9.508512e-04
+  Blocking B              = 19
+  Blocking selection      = plateau (plateau_found=True)
+  Reported method         = gamma (reliable=yes)
+  completed 10000 blocks in 57895.3 s; shift E=-2279.9611502855 +/- 9.531e-04; estimator E=-2279.9626659260 +/- 9.559e-04.
+AFQMC/PT: -2279.9626659260 +/- 0.0009558994 Ha

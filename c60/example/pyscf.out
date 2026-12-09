@@ -1,0 +1,7 @@
+converged SCF energy = -2271.87979065301
+nocc = 120, nmo = 780
+frozen orbitals 60
+E(RMP2) = -2279.62827777194  E_corr = -7.74848711893349
+Retaining 171 virtuals at FNO occupation threshold 0.01
+CCSD converged
+E(CCSD) = -2276.331690333192  E_corr = -4.451899680127076
