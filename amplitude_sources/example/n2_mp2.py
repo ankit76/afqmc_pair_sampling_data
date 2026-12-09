@@ -28,7 +28,6 @@ trial = cc.UCCSD(mf, frozen=2)
 trial.t1 = tuple(np.zeros((nocc, nmo - nocc)) for nocc, nmo in zip(trial.nocc, trial.nmo))
 trial.t2 = perturbation.t2
 
-# Sample the full-rank MP2 amplitudes.
 af = AFQMC(
     trial, pair_sampling=True, measure_guide_energy=True,
     n_walkers=200, n_eql_blocks=50, n_blocks=4000, seed=4106001,

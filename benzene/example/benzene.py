@@ -21,7 +21,6 @@ mol = gto.M(atom=atoms, unit="Angstrom", basis="cc-pvqz", max_memory=200_000, ve
 mf = scf.RHF(mol).run()
 trial = cc.CCSD(mf, frozen=6).run(conv_tol=1e-7, conv_tol_normt=1e-5, max_cycle=100)
 
-# The figure scores contributions to the CISD local energy.
 af = AFQMC(
     trial, estimator="guide", compression=0.01,
     n_walkers=200, n_eql_blocks=50, n_blocks=500, seed=42,

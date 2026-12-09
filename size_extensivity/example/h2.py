@@ -22,7 +22,6 @@ mf = scf.RHF(mol).run()
 trial = cc.CCSD(mf).run()
 print(f"CCSD reference = {trial.e_tot:.10f} Ha")
 
-# Measure the CISD guide and the connected PT estimator on the same walkers.
 af = AFQMC(
     trial, measure_guide_energy=True,
     n_walkers=300, n_eql_blocks=50, n_blocks=500, seed=260511259,

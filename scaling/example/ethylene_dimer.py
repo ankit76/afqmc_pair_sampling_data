@@ -30,7 +30,6 @@ print(f"(T) elapsed = {perf_counter() - start:.3f} s")
 print(f"RCCSD(T) total energy = {trial.e_tot + triples:.10f} Ha")
 del eris
 
-# The PT energy supplies the population-control shift in this timing run.
 af = AFQMC(
     trial, compression=0.01,
     n_walkers=200, n_eql_blocks=50, n_blocks=1000, seed=864202,
