@@ -14,7 +14,7 @@ for angle in np.deg2rad(np.arange(6) * 60.0):
 
 mol = gto.M(atom=atoms, unit="Angstrom", basis="cc-pvqz", max_memory=200_000, verbose=5)
 mf = scf.RHF(mol).run()
-trial = cc.CCSD(mf, frozen=6).run(conv_tol=1e-7, conv_tol_normt=1e-5, max_cycle=100)
+trial = cc.CCSD(mf, frozen=6).run()
 
 af = AFQMC(
     trial, estimator="guide", compression=0.01,

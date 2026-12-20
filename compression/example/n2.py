@@ -9,7 +9,7 @@ BOND_BOHR = 2.118
 
 mol = gto.M(
     atom=[("N", (0, 0, -BOND_BOHR / 2)), ("N", (0, 0, BOND_BOHR / 2))],
-    unit="Bohr", basis="cc-pvdz", spin=0, verbose=5,
+    unit="Bohr", basis="cc-pvdz", verbose=5,
 )
 mf = scf.UHF(mol).run(level_shift=0.5)
 for _ in range(2):

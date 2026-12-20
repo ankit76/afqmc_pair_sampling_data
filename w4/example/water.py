@@ -10,12 +10,12 @@ H   0.000000  -0.755453  -0.471161
 """
 
 mol = gto.M(atom=GEOMETRY, unit="Angstrom", basis="cc-pvtz", verbose=5)
-mf = scf.RHF(mol).run(conv_tol=1e-9, max_cycle=500, level_shift=0.4)
+mf = scf.RHF(mol).run()
 for _ in range(2):
     orbitals = mf.stability()[0]
     mf = mf.newton().run(orbitals, mf.mo_occ)
 
-trial = cc.CCSD(mf, frozen=1).run(conv_tol=1e-7, conv_tol_normt=1e-5)
+trial = cc.CCSD(mf, frozen=1).run()
 print(f"RCCSD(T) total energy = {trial.e_tot + trial.ccsd_t():.10f} Ha")
 
 af = AFQMC(

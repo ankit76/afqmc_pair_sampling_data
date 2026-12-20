@@ -8,7 +8,7 @@ CORE = 60
 FNO_OCCUPATION = 0.01
 
 mol = gto.M(atom=GEOMETRY, unit="Angstrom", basis="cc-pvdz", verbose=5, max_memory=32_000)
-mf = scf.RHF(mol).run(conv_tol=1e-10, max_cycle=200)
+mf = scf.RHF(mol).run()
 
 # Rotate into MP2 natural orbitals. CCSD excites into the retained virtual space.
 mp2 = mp.MP2(mf, frozen=CORE).run(max_memory=160_000)

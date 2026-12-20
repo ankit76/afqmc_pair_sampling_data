@@ -6,8 +6,8 @@ from pyscf import cc, gto, scf
 TOLERANCES = (0.1, 0.01, 0.001, 0.0001)
 
 mol = gto.M(atom="ethane.xyz", unit="Angstrom", basis="cc-pvdz", verbose=5)
-mf = scf.RHF(mol).run(conv_tol=1e-9)
-trial = cc.CCSD(mf, frozen=2).run(conv_tol=1e-6, conv_tol_normt=1e-5)
+mf = scf.RHF(mol).run()
+trial = cc.CCSD(mf, frozen=2).run()
 
 # PySCF orders t2 as (i,j,a,b). Pair the indices as (i,a) and (j,b).
 t2 = trial.t2
