@@ -5,7 +5,7 @@ Numerical data and example calculations for the AFQMC / CCSD paper. Each directo
 | Paper                | Data                                                  | Example calculation                                                                        |
 | -------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | Fig. 1               | [Alkane eigenmode ranks](alkanes/)                    | [Ethane RCCSD doubles spectrum](alkanes/example/ethane.py)                                 |
-| Fig. 3               | [Cholesky contributions](benzene/)                    | [Benzene CISD pair sampler calibration](benzene/example/benzene.py)                        |
+| Fig. 3               | [HF and CISD Cholesky score histograms](benzene/)     | [Benzene CISD pair sampler calibration](benzene/example/benzene.py)                        |
 | Fig. 4               | [Size extensivity](size_extensivity/)                 | [Two separated H2 molecules](size_extensivity/example/h2.py)                               |
 | Figs. 5–6            | [System and basis size scaling](scaling/)             | [Restricted ethylene dimer](scaling/example/ethylene_dimer.py)                             |
 | Fig. 7 and Table 2   | [Eigenmode compression](compression/)                 | [N2](compression/example/n2.py)                                                            |
